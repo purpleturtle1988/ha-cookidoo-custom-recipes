@@ -1,0 +1,27 @@
+{
+  "domain": "cookidoo",
+  "name": "Cookidoo",
+  "categories": [
+    "productivity_information.shopping_groceries",
+    "appliances_cleaning.cooking"
+  ],
+  "codeowners": [
+    "@miaucl"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
+  "documentation": "https://github.com/purpleturtle1988/ha-cookidoo-custom-recipes",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "loggers": [
+    "cookidoo_api"
+  ],
+  "quality_scale": "silver",
+  "requirements": [
+    "cookidoo-api==0.19.0"
+  ],
+  "version": "2026.12.2.1",
+  "issue_tracker": "https://github.com/purpleturtle1988/ha-cookidoo-custom-recipes/issues"
+}
