@@ -35,11 +35,18 @@ async def async_setup_entry(
 
 def recipe_to_event(day_date: date, recipe: CookidooCalendarDayRecipe) -> CalendarEvent:
     """Convert a Cookidoo recipe to a CalendarEvent."""
+    # Override: pass the recipe link and image on, so consumers (n8n) can link
+    # straight to the recipe - including custom recipes ("created-recipes").
+    lines = [f"Total Time: {recipe.total_time}"]
+    if recipe.url:
+        lines.append(f"URL: {recipe.url}")
+    if recipe.image:
+        lines.append(f"Image: {recipe.image}")
     return CalendarEvent(
         start=day_date,
         end=day_date + timedelta(days=1),  # All-day event
         summary=recipe.name,
-        description=f"Total Time: {recipe.total_time}",
+        description="\n".join(lines),
     )
 
 
